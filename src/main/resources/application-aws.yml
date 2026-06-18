@@ -1,0 +1,20 @@
+# Activate with SPRING_PROFILES_ACTIVE=aws on ECS/Fargate.
+# Secrets are injected from AWS Secrets Manager / SSM Parameter Store as env vars.
+spring:
+  datasource:
+    # Aurora PostgreSQL writer endpoint
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:20}
+
+carddemo:
+  jwt:
+    secret: ${JWT_SECRET}
+    validity-seconds: ${JWT_VALIDITY:3600}
+
+logging:
+  level:
+    com.accenture.carddemo: INFO
+    org.springframework.batch: INFO
